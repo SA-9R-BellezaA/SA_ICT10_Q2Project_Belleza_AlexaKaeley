@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2nd Quarter | Drill 2</title>
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Black and pink theme */
+        :root {
+            --bg: url("skyy.jpg");
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            overflow-x: hidden;
+            background: #0b0710;
+            color: #fce4ec;
+            font-family: "Nunito", sans-serif;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: center / cover no-repeat;
+            background-image: var(--bg);
+            filter: blur(8px) brightness(0.4) saturate(1.2);
+            transform: scale(1.08);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        h1, h2, h4, h5, .text-pastel-pink {
+            color: #ffb3c6;
+            font-weight: 700;
+        }
+
+        .navbar {
+            background: rgba(15, 10, 18, 0.95);
+            border-bottom: 2px solid #ff8da1;
+        }
+
+        .navbar .nav-link.active, .navbar-brand {
+            color: #ffb3c6 !important;
+            font-weight: 700;
+        }
+
+        .card {
+            background: rgba(18, 12, 22, 0.92);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            border-radius: 20px;
+            color: #fce4ec;
+            box-shadow: 0 1rem 3rem rgba(255, 182, 193, 0.1);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #ff8da1, #ffb3c6);
+            color: #2b1117;
+            border-radius: 20px 20px 0 0 !important;
+        }
+
+        .card-header h4 {
+            color: #2b1117;
+        }
+
+        .form-label {
+            color: #ffb3c6;
+        }
+
+        .form-control, .form-control:focus {
+            background: rgba(25, 18, 30, 0.95);
+            color: #fff;
+            border: 1px solid rgba(255, 182, 193, 0.4);
+        }
+
+        .form-control:focus {
+            border-color: #ffb3c6;
+            box-shadow: 0 0 0 0.25rem rgba(255, 179, 198, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: #d1a1ad;
+        }
+
+        .btn-pastel-pink {
+            background: linear-gradient(135deg, #ff8da1, #ffb3c6);
+            border: none;
+            color: #2b1117;
+            font-weight: 700;
+        }
+
+        .btn-pastel-pink:hover {
+            color: #2b1117;
+            box-shadow: 0 0 15px rgba(255, 179, 198, 0.4);
+        }
+
+        .alert-info-custom {
+            background: rgba(255, 182, 193, 0.1);
+            color: #ffd1dc;
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .result-box {
+            background: rgba(25, 18, 30, 0.85);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            border-left: 6px solid #ffb3c6;
+            font-size: 1.05rem;
+        }
+
+        #output:empty {
+            display: none;
+        }
+
+        .porthole {
+            width: 180px;
+            aspect-ratio: 1;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid #ffb3c6;
+            box-shadow: 0 0 25px rgba(255, 179, 198, 0.4);
+        }
+
+        .porthole img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-label {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            background: #ffb3c6;
+            color: #2b1117;
+            font-weight: 700;
+        }
+
+        footer, .card-footer {
+            background: rgba(15, 10, 18, 0.85) !important;
+            color: #ff8da1;
+            border-top: 1px solid rgba(255, 182, 193, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Alexa’s Projects</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Open menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="element.html">Element Checker</a>
+                    <a class="nav-link active" href="club.html">Club Members</a>
+                    <a class="nav-link" href="meet.html">Meet the Creator</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5" style="max-width: 720px">
+        <h2 class="mb-3">Check a Krusty Krab customer:</h2>
+        <form class="mb-4" onsubmit="return false;">
+            <div class="mb-3">
+                <input type="text" id="first_name" class="form-control" placeholder="Enter the first name" aria-label="First name">
+            </div>
+            <div class="mb-3">
+                <input type="text" id="last_name" class="form-control" placeholder="Enter the last name" aria-label="Last name">
+            </div>
+            <input type="button" value="Submit" py-click="result_checker" class="btn btn-pastel-pink">
+        </form>
+        <div id="output" class="result-box p-3 rounded mb-5"></div>
+
+        <div class="row g-4 text-center">
+            <div class="col-12 col-sm-6">
+                <div class="porthole"><img src="patty.webp" alt="Krabby Patty"></div>
+                <span class="badge-label">Best seller: Krabby Patty</span>
+            </div>
+            <div class="col-12 col-sm-6">
+                <div class="porthole"><img src="spongee.webp" alt="SpongeBob SquarePants"></div>
+                <span class="badge-label">Employee of the month: SpongeBob</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-3">
+        <p class="mb-0"><b>𓆉 ⋆.˚ 𓆝⋆.˚ Alexa Kaeley Belleza 𓆉 ⋆.˚ 𓆝⋆.˚</b></p>
+        <p class="mb-0">｡˚○ Project | 10-Ruby ｡˚○</p>
+    </footer>
+
+    <py-script src="add.py"></py-script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
